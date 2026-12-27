@@ -22,3 +22,6 @@ console.log(Object.getOwnPropertyDescriptor(user,"name"))
 for (const [key,value] of Object.entries(user)) {
     console.log(key,value)    //not giving name field cause it is not iterable (enuemration false hai)
 }
+
+user.name = 'pankaj'
+console.log(user.name)     //change bhi nahi hoga writable false hai
