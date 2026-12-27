@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure aur chai</title>
+</head>
+
+<body style="background-color: #313131;">
+    <button id="orange">Orange</button>
+    <button id="green">Green</button>
+</body>
+
+<script>
+    // function makeFunc() {
+    //     let name = "Mozilla";
+    //     function displayName() {
+    //         console.log(name);
+    //     }
+    //     return displayName;     //return. krdiya displayName ko
+    // }
+
+    // const myfunc = makeFunc()
+    // myfunc()
+
+    // function outer(){
+    //     let username = 'tansh'
+    //     console.log('outer',secret)
+
+    //     function inner(){
+    //         let secret = 'my123'
+    //         console.log('inner',username)      //yha pe username ka access milega 
+    //     }
+
+    //     function inner2(){
+    //         console.log('inner2',username)
+    //         console.log('inner2',secret)    //yha pe secret ka access nhi hai
+    //     }
+
+    //     inner()
+    //     inner2()
+
+    // }
+    // outer()
+    // console.log('Too outer',username)     //username not defined error(out of scope)
+
+</script>
+
+<script>
+    // document.getElementById('orange').addEventListener('click',function(event){
+    //     document.querySelector('body').style.backgroundColor = 'orange'
+    //     console.log('orange button clicked')
+    // })
+    // document.getElementById('green').addEventListener('click',function(event){
+    //     document.querySelector('body').style.backgroundColor = 'green'
+    //     console.log('green button clicked')
+    // })
+
+    //Generic click handeler
+    function clickHandler(color){
+        // document.querySelector('body').style.backgroundColor = `${color}` //this will not work
+        return function(){
+            document.body.style.backgroundColor = `${color}`
+        }
+    }
+    document.getElementById('orange').addEventListener('click',clickHandler("orange"))
+    document.getElementById('green').addEventListener('click',clickHandler("green"))
+
+</script>
+
+</html>
